@@ -1,32 +1,30 @@
-# Bukti Submit — It Works on My Machine: One-Line Excuse
+# Bukti — It Works On My Machine (one-line excuse)
 
-- Bounty: "It Works on My Machine: One-Line Excuse"
-- Slug: u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
-- URL: https://make.fun/competitions/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
-- Gate: one line (assume max 199 chars)
+- Bounty: https://make.fun/competitions/u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016
+- Slug: `u-jackxyz72-it-works-on-my-machine-one-line-excuse-8b04a016`
+- Entry (84 chars, exact):
+  `My Mac called Logo.svg and logo.svg twins; Linux CI couldn't find Logo.svg at 10:42.`
 
-## Final lock entry (84 chars, exact)
+## Gates
 
-My Mac called Logo.svg and logo.svg twins; Linux CI couldn't find Logo.svg at 10:42.
+- Duel: 24/25, 8-0
+- Duplicate check: 0 duplicates found
+- Previous entry: none (no prior entry on this bounty)
 
-## Evidence summary
+## Local test results (this build session)
 
-- Won cross-duel score 24/25 (8-0)
-- Re-duel 4-1
-- Duplicate exact-phrase check: 0
-- No previous Yono entry (R1 field 2848 judged without us)
+Clean-room staged build: `main.ts` v1 written first, tested, then edited
+to add stronger self-checks (exact 84-char gate within 1-199, single-line,
+non-blank/unpadded) without changing the entry text, then re-tested.
 
-## Test results
+- v1 test (copy in /tmp, `/output` redirected to a temp dir, run with
+  `node`): wrote 84 chars; output verified character-for-character as the
+  exact entry above; file size 84 bytes.
+- v2 test, run 1: wrote 84 chars to the temp `entry.txt`.
+- v2 test, run 2: wrote 84 chars again; `cmp` run1 vs run2 =
+  byte-identical.
+- sha256 of `entry.txt` (both runs):
+  `ed3082063e2e7ed6a4d638664bb4ab36319c442a0f280147b2a5fca75df8422f`
+- Output has no trailing newline (84 bytes for 84 characters).
 
-Test method: copied `main.ts` to `/tmp/it-works-test/main.ts` with `/output` replaced by `/tmp/it-works-test/out`, then ran it twice with Node (v24.22.1).
-
-- Run 1 output: `/tmp/it-works-test/out/entry.txt`, 84 bytes
-  - sha256: `ed3082063e2e7ed6a4d638664bb4ab36319c442a0f280147b2a5fca75df8422f`
-- Run 2 output: `/tmp/it-works-test/out/entry.txt`, 84 bytes
-  - sha256: `ed3082063e2e7ed6a4d638664bb4ab36319c442a0f280147b2a5fca75df8422f`
-- Run 1 vs Run 2 (`cmp`): identical
-- Output vs exact expected entry text (`cmp`): identical
-- Character/byte count verified: 84
-- Forbidden pattern grep on `main.ts` (`eval|fetch`): 0 matches
-- Deno API grep on `main.ts`: 0 matches
-- `main.ts` is Node-only (`import from "node:fs"`), self-checks that the entry is non-blank and 1-199 characters (throws otherwise), creates `/output`, and writes the entry to `/output/entry.txt` as UTF-8 with no trailing newline added beyond the text itself.
+Status: built and committed locally only — not submitted, not pushed.
